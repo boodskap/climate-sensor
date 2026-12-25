@@ -16,7 +16,7 @@ The case is 83 × 75 × 24 mm.
 - **Temperature and humidity** of the room, every 15 minutes.
 - **Warns about damp that lasts.** Cooking or a shower does not set it off, but half a day above 75% does.
 - **Runs for a long time on one charge.** The battery pack snaps out and charges from a standard USB charger and cable. [More below](#battery).
-- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to Boodskap, or to a LoRaWAN gateway. You can switch later without opening it.
+- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform, or to a LoRaWAN gateway. You can switch later without opening it.
 - **Easy to build.** One sensor board with four wires, and no other electronics besides the radio and the battery.
 
 ```mermaid
