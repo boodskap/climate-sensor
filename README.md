@@ -218,6 +218,8 @@ A second pack avoids the gap. You can also charge the pack in place, but the cha
 
 What is **untested**: everything on real hardware. That is the fit of the printed parts, the latch and the contacts, the radio's range, the battery life, the accuracy in the case, how fast it follows the room, and whether the mould warning matches real homes.
 
+The battery latch was only **simulated** on the computer: PETG at 40 °C and a pull of 20 N (about 2 kg) on the pack. The estimated safety factor is 2.9 for the case, 2.6 for the pack's cover and 2.4 for its two tabs. A poor print can break at that pull. Drops, hotter places and wear were not simulated.
+
 What to **improve**:
 
 - One circuit board with the radio, the sensor chip and the charger, in place of bought boards and hand soldering. Put the sensor chip on a narrow tongue with slots around it, so that no heat reaches it.
