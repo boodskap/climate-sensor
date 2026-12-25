@@ -55,7 +55,8 @@ About **₹2,700** before delivery. Prices were on Indian shops' pages in Decemb
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
-| M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| M2.5 × 8 mm screws: 3 pan head for the pack, 4 countersunk for the lid | 30 (est.) |
+| Wall screws with plugs: two 4 mm pan head, two 3.5 mm countersunk | 20 (est.) |
 | About 65 g of PETG or ASA filament | 75 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, epoxy | 150 (est.) |
 
@@ -105,6 +106,41 @@ The sensor also works with the pin left in, so nothing but this check tells you 
 
 VIN goes to D0 and not to 3V3, because the program switches the sensor off between readings. Leave the board's other pins open. The radio board uses D1 to D5 and D8 to D10, so leave those free too.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above, and the D0 pin is not cut for it. The radio boards are the same bought ones, and the program does not change. You can still wire by hand instead: the case takes both.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+It is 38.4 × 29 mm and fills only the radio's half of the case, so that the sensor keeps its own air. A transistor on it is meant to protect the XIAO from a reversed battery. The sensor stays on its bought board, because it is calibrated and has to sit between the vents.
+
+| In [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| `room_climate.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `lib` | Editing in KiCad 9 |
+| [`fabrication/room_climate_gerbers.zip`](hardware/pcb/fabrication/room_climate_gerbers.zip) | The board maker: 2 layers, 1.6 mm thick, lead-free finish |
+| [Parts list](hardware/pcb/fabrication/room_climate_parts_list.csv) and [placement](hardware/pcb/fabrication/room_climate_placement.csv) | Fitting the small parts. The shop numbers are left empty: choose the parts, and check each one's direction |
+| [Schematic](hardware/pcb/fabrication/room_climate_schematic.pdf) and [assembly drawing](hardware/pcb/fabrication/room_climate_assembly_drawing.pdf) | Building and reviewing |
+
+You also need two 1×7 pin rows (2.54 mm), a 2-pin JST PH lead for the battery, and two M2 × 5 mm screws. A longer screw can come through the case's floor.
+
+1. Solder the small parts, or have the board maker do it: Q1, R1, C1 and C2. They lie under the LoRa board. Then solder the battery socket J1.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on, with these wires through the two inner holes marked + and −. Check that they touch nothing else. Solder its 14 pins and the two wires.
+3. Solder the two pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. **Never plug it onto the XIAO directly here.** Fit the antenna.
+4. Solder the sensor board's four wires to J2: VIN, GND, SCL and SDA. Cut every pin under the board to 2 mm or less.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB first, without the battery, and load the program. The USB socket faces the wall of the case, so do this before the board goes in.
+7. Check the battery lead's plus and minus with a meter against the marks beside J1. Take USB off, and then plug the battery in.
+8. In the case, two M2 screws hold the board at its front, and its back edge rests on the ledge. The antenna goes along the outer wall, away from the board.
+
+We could not confirm the height of the LoRa board's sockets (8.5 mm assumed), the thickness of the two radio boards or the length of their pins. Measure a kit before you order.
+
+The 3D models of the standard parts in the pictures and the STEP file come from KiCad's library (CC BY-SA 4.0, with an exception for designs).
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -121,14 +157,16 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Putting it together
 
+These steps are for wiring by hand. With the [circuit board](#circuit-board), leave out the cut, and put the board in where step 4 has the radio.
+
 First [cut the D0 pin and check it](#first-cut-one-pin). Then load the firmware and try everything on the table.
 
 ![Inside of the case: the sensor on its pillar between the vents, and the radio behind the inner wall](docs/images/inside.png)
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Stick the sensor board onto its pillar with a small piece of foam tape. The tiny chip faces up. Keep tape, glue and fingers off it, because the air reaches it through a small hole.
-3. Solder everything as in the wiring diagram, and insulate every joint. All wires go through the gap under the inner wall.
-4. Stick in the radio on the other side of that wall, with the antenna flat along the outer wall. The wall keeps warm air from the radio away from the sensor. Screw on the lid.
+3. Solder everything as in the wiring diagram, and insulate every joint. The battery's and the sensor's wires go through the notch at the top of the inner wall.
+4. Stick in the radio on the other side of that wall, between the two round posts, with the antenna flat along the outer wall. The wall keeps warm air from the radio away from the sensor. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks.
@@ -137,7 +175,8 @@ First [cut the D0 pin and check it](#first-cut-one-pin). Then load the firmware 
 
 - For the climate of the room: on a wall in shade, about 1.5 m up, away from the stove, the AC, windows and fans.
 - To watch for mould: in the dampest corner, on an outside wall, behind a cupboard or in the bathroom's anteroom. Not where water splashes.
-- Fix it with two screws behind the battery pack, with heads under 5 mm high, or with strong mounting tape. Leave a hand's width free around the vents.
+- Fix it with four screws. Take off the pack and the lid. Two 4 mm pan head screws, with heads under 5 mm high, go behind the pack, 32 mm apart. Two 3.5 mm countersunk screws go into the ends of the other half, 71.6 mm apart. With the first two alone, a pull at the lid could crack the floor. Strong mounting tape is the other way.
+- Leave a hand's width free around the vents.
 
 ## Check it
 
@@ -218,11 +257,11 @@ A second pack avoids the gap. You can also charge the pack in place, but the cha
 
 What is **untested**: everything on real hardware. That is the fit of the printed parts, the latch and the contacts, the radio's range, the battery life, the accuracy in the case, how fast it follows the room, and whether the mould warning matches real homes.
 
-The battery latch was only **simulated** on the computer: PETG at 40 °C and a pull of 20 N (about 2 kg) on the pack. The estimated safety factor is 2.9 for the case, 2.6 for the pack's cover and 2.4 for its two tabs. A poor print can break at that pull. Drops, hotter places and wear were not simulated.
+The case was only **simulated** on the computer: PETG at 40 °C and a pull of 20 N (about 2 kg). The estimated safety factor is 2.9 for the case at the battery latch, 2.3 for the latch's catch, 2.6 for the pack's cover, 2.4 for its two tabs, and 7 for a pull at the lid with all four wall screws. A poor print can break at that pull. Drops, hotter places, wear, wall plugs and mounting tape were not simulated. Print one pack first and try the latch, because its release was calculated and not tried.
 
 What to **improve**:
 
-- One circuit board with the radio, the sensor chip and the charger, in place of bought boards and hand soldering. Put the sensor chip on a narrow tongue with slots around it, so that no heat reaches it.
+- One circuit board with its own certified radio module, the sensor chip and the charger, in place of the bought boards on [today's board](#circuit-board). Put the sensor chip on a narrow tongue with slots around it, so that no heat reaches it.
 - An injection-moulded case, with a dust filter over the sensor and a test of its delay.
 - A battery pack with keyed contacts that cannot be shorted by a coin, a charger with a temperature sensor and a slower current, and a real fuel gauge.
 - Calibration of each unit against a reference, with the result kept in the sensor.
