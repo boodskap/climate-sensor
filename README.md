@@ -81,15 +81,29 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 
 There is also a [PDF to print](docs/wiring_diagram.pdf).
 
+### First, cut one pin
+
+**Do this before you join the XIAO and the radio board.** The radio board has a 10 kΩ resistor from D0 to 3V3. This sensor keeps D0 at 0 V while it sleeps, so with that pin connected the resistor would drain about 8 mAh a day.
+
+1. Find D0 on the XIAO. It is the first pin on the left, with the USB socket at the top.
+2. Cut that pin flush with its black strip, so that it cannot enter the radio board. If the pin strip is not soldered yet, pull that one pin out of it instead.
+3. Solder the wire for the sensor board's VIN to D0 on the XIAO itself. Leave its other end free for now.
+4. Solder the battery lead to the BAT pads under the XIAO, because the radio board covers them. Then join the two boards.
+5. Check with a meter, with no battery and no USB cable connected: measure the resistance between D0 and 3V3 on the XIAO. If it shows about 10 kΩ, D0 still touches the radio board. Take the boards apart and cut the pin shorter.
+
+The sensor also works with the pin left in, so nothing but this check tells you about it, until the battery is empty months too early.
+
+### Then, the wires
+
 | From | To |
 |---|---|
 | Battery pack +, − | XIAO BAT+, BAT− pads |
-| Sensor board VIN (or VCC) | D0 |
+| Sensor board VIN (or VCC) | D0, on the XIAO itself |
 | Sensor board GND | GND |
 | Sensor board SCL | D6 |
 | Sensor board SDA | D7 |
 
-VIN goes to D0 and not to 3V3, because the program switches the sensor off between readings. Leave the board's other pins open. The radio board uses D1 to D5 and D8 to D10, so leave those free too. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+VIN goes to D0 and not to 3V3, because the program switches the sensor off between readings. Leave the board's other pins open. The radio board uses D1 to D5 and D8 to D10, so leave those free too.
 
 ## Loading the firmware
 
@@ -107,7 +121,7 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Putting it together
 
-First load the firmware and try everything on the table.
+First [cut the D0 pin and check it](#first-cut-one-pin). Then load the firmware and try everything on the table.
 
 ![Inside of the case: the sensor on its pillar between the vents, and the radio behind the inner wall](docs/images/inside.png)
 
@@ -171,6 +185,9 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 ## Battery
 
 **Expected life: a little over a year on one charge.** This is a calculation and not a measurement. It takes about 3 mAh a day, half of it the cell's own loss, from about 1500 usable mAh. The sensor board adds almost nothing, because it has power for only a fraction of a second every five minutes. A weak radio link and a hot room shorten the life.
+
+> [!IMPORTANT]
+> This life needs [the cut at pin D0](#first-cut-one-pin). Without it the sensor takes about 11 mAh a day instead of 3, and one charge lasts only about four and a half months.
 
 There is no solar panel, because rooms are too dark for one. To charge:
 

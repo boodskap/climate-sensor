@@ -6,7 +6,9 @@
 #include "sensor_node.h"
 #include "sht_sensor.h"
 
-constexpr uint8_t PIN_POWER = D0;  // the board's VIN
+// The board's VIN. Cut the XIAO's D0 pin before the radio board goes on (see the README), or the
+// radio board's 10 kOhm resistor drains the battery while this pin is low.
+constexpr uint8_t PIN_POWER = D0;
 constexpr uint8_t PIN_CLOCK = D6;  // SCL
 constexpr uint8_t PIN_DATA = D7;   // SDA
 
