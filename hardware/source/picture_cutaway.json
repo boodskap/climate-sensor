@@ -1,0 +1,20 @@
+{
+ "model": "wall_model.json",
+ "out": "docs/images",
+ "looks": {"radio": "xiao_radio", "cell": "lipo", "charger": "board", "sensor": "board", "pack": "blue", "cover": "blue"},
+ "cutaway": {
+  "cut": ["case", "lid", "pack", "cover"],
+  "plane": {"axis": "y", "at": -15, "remove": "-"},
+  "view": [0.22, -1, 0.3],
+  "scene": [{"name": "wall", "box": [124, 6, 108], "at": [0, 3, 35], "look": "#a9bdb8"}],
+  "labels": {
+   "sensor": ["Sensor board", "feels the room's air"],
+   "case": ["Printed case", "shown without its lid"],
+   "radio": ["XIAO + LoRa radio", "sends the readings"],
+   "cell": ["LiPo battery", "1800 mAh"],
+   "charger": ["USB-C charger", "in the snap-out pack"],
+   "pack": ["Battery pack", "snaps out to charge"],
+   "wall": ["Wall", "in shade, away from the stove"]
+  }
+ }
+}

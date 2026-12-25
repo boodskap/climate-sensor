@@ -36,6 +36,14 @@ A wall that is colder than the room is damper than the air in front of it, so mo
 
 The sensor only hints at a risk. It cannot see or smell mould, and it is not a health device.
 
+## How it fits together
+
+![Cutaway of the room climate sensor on a wall, with the sensor board between the vents, the radio and the battery pack](docs/images/cutaway.png)
+
+![Exploded view of the room climate sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the wires, screws, antenna and battery contacts are not drawn.
+
 ## Parts and cost
 
 About **₹2,700** before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.

@@ -1,0 +1,18 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {"radio": "xiao_radio", "cell": "lipo", "charger": "board", "sensor": "board", "pack": "blue", "cover": "teal"},
+ "exploded": {
+  "rows": ["pack", ["charger", "cell"], "cover", "lid", ["sensor", "radio"], "case"],
+  "labels": {
+   "pack": ["Battery pack", "printed, with latch"],
+   "charger": ["Charger board", "TP4056, USB-C"],
+   "cell": ["LiPo battery", "103450, 1800 mAh, protected"],
+   "cover": ["Pack cover", "printed"],
+   "lid": ["Lid with vents", "printed"],
+   "sensor": ["Sensor board", "SHT31 or SHT40"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz"],
+   "case": ["Case with vents", "printed"]
+  }
+ }
+}
