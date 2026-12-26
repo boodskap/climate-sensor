@@ -121,6 +121,8 @@ The board replaces the wiring above, and the D0 pin is not cut for it. The radio
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/room_climate_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 It is 38.4 × 29 mm and fills only the radio's half of the case, so that the sensor keeps its own air. A transistor on it is meant to protect the XIAO from a reversed battery. The sensor stays on its bought board, because it is calibrated and has to sit between the vents.
 
 | In [`hardware/pcb`](hardware/pcb) | For |
