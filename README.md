@@ -8,6 +8,10 @@ A small battery sensor that you can print and build yourself. It tells you the t
 
 The case is 83 × 75 × 24 mm.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept that a company can take and make fit for industry. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it. See [To make this a product](#to-make-this-a-product).
 
@@ -110,9 +114,7 @@ VIN goes to D0 and not to 3V3, because the program switches the sensor off betwe
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#room-climate-sensor).
 
 The board replaces the wiring above, and the D0 pin is not cut for it. The radio boards are the same bought ones, and the program does not change. You can still wire by hand instead: the case takes both.
 
